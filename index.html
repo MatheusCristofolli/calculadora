@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evollure — Calculadora de Custos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #4f46e5;
+  --brand-light: #eef2ff;
+  --brand-mid: #818cf8;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --success-text: #065f46;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --warning-text: #92400e;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --danger-text: #991b1b;
+  --info-light: #eff6ff;
+  --info-text: #1e40af;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  --white: #ffffff;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 40px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: var(--brand);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 20px; height: 20px; }
+.header-title { font-size: 22px; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; }
+.header-sub { font-size: 14px; color: var(--gray-400); margin-left: 54px; }
+
+/* ── Section ── */
+.section { margin-bottom: 32px; }
+.section-label {
+  font-size: 11px; font-weight: 600; color: var(--gray-400);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--gray-200);
+}
+
+/* ── Controls ── */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.control-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.control-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 10px;
+}
+.control-name { font-size: 12px; color: var(--gray-400); font-weight: 500; }
+.control-val { font-size: 18px; font-weight: 600; color: var(--brand); letter-spacing: -0.02em; }
+
+input[type=range] {
+  width: 100%; height: 3px; appearance: none;
+  background: var(--gray-200); border-radius: 2px; cursor: pointer; outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+  cursor: pointer;
+}
+input[type=range]:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px rgba(79,70,229,0.2);
+}
+
+/* ── Price row ── */
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.field-label {
+  font-size: 12px; font-weight: 500; color: var(--gray-600);
+  margin-bottom: 8px;
+}
+.price-input-wrap {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s;
+}
+.price-input-wrap:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+.price-input-wrap span { font-size: 13px; color: var(--gray-400); font-weight: 500; flex-shrink: 0; }
+.price-input-wrap input[type=number] {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 15px; font-weight: 600; color: var(--gray-900);
+  font-family: inherit; min-width: 0;
+}
+select {
+  width: 100%; background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md); padding: 10px 14px;
+  font-size: 13px; font-weight: 500; color: var(--gray-800);
+  font-family: inherit; outline: none; cursor: pointer;
+  box-shadow: var(--shadow-sm); appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+
+/* ── Metrics ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metric-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.metric-label { font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.metric-value { font-size: 22px; font-weight: 600; color: var(--gray-900); letter-spacing: -0.02em; }
+.metric-sub { font-size: 11px; color: var(--gray-400); margin-top: 3px; }
+
+/* ── Margin Banner ── */
+.margin-banner {
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 32px;
+  border: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.margin-left .margin-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.margin-left .margin-detail { font-size: 13px; opacity: 0.75; }
+.margin-right { text-align: right; }
+.margin-pct { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.margin-lucro { font-size: 13px; margin-top: 4px; opacity: 0.75; font-weight: 500; }
+
+/* ── Table ── */
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 11px 16px;
+  font-size: 11px; font-weight: 600; color: var(--gray-400);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-800);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gray-50); }
+.row-hl td { background: var(--info-light); }
+.row-hl:hover td { background: #dbeafe; }
+td strong { font-weight: 600; color: var(--gray-900); }
+
+.tag {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; white-space: nowrap;
+}
+.tag-g { background: var(--success-light); color: var(--success-text); }
+.tag-a { background: var(--warning-light); color: var(--warning-text); }
+.tag-r { background: var(--danger-light); color: var(--danger-text); }
+.tag-b { background: var(--info-light); color: var(--info-text); }
+
+/* ── Infra cards ── */
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.infra-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.infra-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.infra-name { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+.infra-cost { font-size: 13px; font-weight: 600; color: var(--brand); }
+.infra-detail { font-size: 12px; color: var(--gray-400); }
+.infra-note { font-size: 11px; color: var(--gray-400); line-height: 1.5; margin-top: 2px; }
+
+.totals-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.total-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.total-card-left .total-card-title { font-size: 13px; font-weight: 500; color: var(--gray-800); }
+.total-card-left .total-card-sub { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+.total-card-val { font-size: 18px; font-weight: 700; color: var(--gray-900); letter-spacing: -0.02em; }
+
+.note-bar {
+  font-size: 12px; color: var(--gray-400);
+  padding: 10px 14px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gray-200);
+  margin-top: 12px;
+}
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--gray-200); margin: 32px 0; }
+
+/* ── Footer ── */
+footer {
+  margin-top: 48px; padding-top: 24px;
+  border-top: 1px solid var(--gray-200);
+  font-size: 12px; color: var(--gray-400);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.footer-brand { display: flex; align-items: center; gap: 8px; }
+.footer-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--brand);
+}
+
+@media (max-width: 640px) {
+  .controls-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .price-row { grid-template-columns: 1fr; }
+  .infra-grid { grid-template-columns: 1fr; }
+  .totals-row { grid-template-columns: 1fr; }
+  .margin-banner { flex-direction: column; gap: 12px; text-align: center; }
+  .margin-right { text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 18L9 12L13 16L21 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 7H21V12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="header-title">Evollure — Calculadora de Custos</div>
+    </div>
+    <div class="header-sub">Projeção de custos de API e infraestrutura por cenário de uso · Câmbio R$ 5,70/USD</div>
+  </div>
+
+  <!-- Parâmetros -->
+  <div class="section">
+    <div class="section-label">parâmetros de uso</div>
+    <div class="controls-grid">
+      <div class="control-card">
+        <div class="control-top">
+          <span class="control-name">Vendedores</span>
+          <span class="control-val" id="v-out">10</span>
+        </div>
+        <input type="range" min="1" max="50" value="10" id="sellers" step="1">
+      </div>
+      <div class="control-card">
+        <div class="control-top">
+          <span class="control-name">Calls/dia</span>
+          <span class="control-val" id="c-out">6</span>
+        </div>
+        <input type="range" min="1" max="20" value="6" id="calls" step="1">
+      </div>
+      <div class="control-card">
+        <div class="control-top">
+          <span class="control-name">Duração (min)</span>
+          <span class="control-val" id="d-out">30</span>
+        </div>
+        <input type="range" min="5" max="120" value="30" id="duration" step="5">
+      </div>
+      <div class="control-card">
+        <div class="control-top">
+          <span class="control-name">Dias úteis/mês</span>
+          <span class="control-val" id="days-out">22</span>
+        </div>
+        <input type="range" min="15" max="26" value="22" id="workdays" step="1">
+      </div>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="field-label">Valor cobrado do cliente (R$/mês)</div>
+        <div class="price-input-wrap">
+          <span>R$</span>
+          <input type="number" id="price" value="5000" min="0" step="100">
+          <span style="font-size:11px;color:var(--gray-400)">/mês</span>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Plano de infraestrutura</div>
+        <select id="infra">
+          <option value="12">Mínimo — Hobby/Free (~$12/mês)</option>
+          <option value="50" selected>Recomendado — Pro parcial (~$50/mês)</option>
+          <option value="80">Produção completa — todos Pro (~$80/mês)</option>
+          <option value="100">Enterprise — alta carga (~$100/mês)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Métricas -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Calls / mês</div>
+      <div class="metric-value" id="m-calls">1.320</div>
+      <div class="metric-sub" id="m-calls-sub">10 vend. × 6 × 22d</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Custo Whisper</div>
+      <div class="metric-value" id="m-whisper">$23,76</div>
+      <div class="metric-sub">$0,006 por minuto</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Custo OpenAI</div>
+      <div class="metric-value" id="m-openai">$18,00</div>
+      <div class="metric-sub">GPT-4o input + output</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Custo Total / mês</div>
+      <div class="metric-value" id="m-total">$91,76</div>
+      <div class="metric-sub" id="m-brl">≈ R$ 523</div>
+    </div>
+  </div>
+
+  <!-- Margem -->
+  <div class="margin-banner" id="margin-banner">
+    <div class="margin-left">
+      <div class="margin-title" id="margin-title">Margem líquida estimada</div>
+      <div class="margin-detail" id="margin-detail">Receita R$ 5.000 − Custo R$ 523 = Lucro R$ 4.477</div>
+    </div>
+    <div class="margin-right">
+      <div class="margin-pct" id="margin-pct">89%</div>
+      <div class="margin-lucro" id="margin-lucro">R$ 4.477 / mês</div>
+    </div>
+  </div>
+
+  <!-- Cenários -->
+  <div class="section">
+    <div class="section-label">cenários pré-definidos</div>
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cenário</th>
+              <th>Calls/mês</th>
+              <th>API (USD)</th>
+              <th>Custo total (R$)</th>
+              <th>Receita (R$)</th>
+              <th>Lucro/mês</th>
+              <th>Margem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 vend. · 3 calls/dia · 30 min</td>
+              <td>66</td><td>$15</td><td>R$ 542</td>
+              <td>R$ 5.000</td>
+              <td><strong>R$ 4.458</strong></td>
+              <td><span class="tag tag-g">89%</span></td>
+            </tr>
+            <tr>
+              <td>3 vend. · 5 calls/dia · 30 min</td>
+              <td>330</td><td>$45</td><td>R$ 713</td>
+              <td>R$ 5.000</td>
+              <td><strong>R$ 4.287</strong></td>
+              <td><span class="tag tag-g">86%</span></td>
+            </tr>
+            <tr class="row-hl">
+              <td>6 vend. · 6 calls/dia · 30 min</td>
+              <td>792</td><td>$107</td><td>R$ 1.066</td>
+              <td>R$ 5.000</td>
+              <td><strong>R$ 3.934</strong></td>
+              <td><span class="tag tag-b">79% — ideal V1</span></td>
+            </tr>
+            <tr>
+              <td>10 vend. · 10 calls/dia · 30 min</td>
+              <td>2.200</td><td>$297</td><td>R$ 2.149</td>
+              <td>R$ 5.000</td>
+              <td><strong>R$ 2.851</strong></td>
+              <td><span class="tag tag-a">57%</span></td>
+            </tr>
+            <tr>
+              <td>10 vend. · 6 calls/dia · 90 min</td>
+              <td>1.320</td><td>$422</td><td>R$ 2.861</td>
+              <td>R$ 5.000</td>
+              <td><strong>R$ 2.139</strong></td>
+              <td><span class="tag tag-a">43%</span></td>
+            </tr>
+            <tr>
+              <td>30 vend. · 10 calls/dia · 45 min</td>
+              <td>6.600</td><td>$1.247</td><td>R$ 7.678</td>
+              <td>R$ 5.000</td>
+              <td><strong style="color:var(--danger)">−R$ 2.678</strong></td>
+              <td><span class="tag tag-r">negativo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="note-bar">Infra considerada: produção completa $80/mês · Câmbio R$ 5,70/USD · Cenário enterprise exige repricing por vendedor ou por call</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Infraestrutura -->
+  <div class="section">
+    <div class="section-label">infraestrutura mensal</div>
+    <div class="infra-grid">
+      <div class="infra-card">
+        <div class="infra-header">
+          <div class="infra-name">Railway — Backend</div>
+          <div class="infra-cost">$5 – $25/mês</div>
+        </div>
+        <div class="infra-detail">Node.js/Express + BullMQ workers</div>
+        <div class="infra-note">Hobby $5 · Pro $20 recomendado para produção · uso real ~$10-15 extra em recursos de CPU/RAM</div>
+      </div>
+      <div class="infra-card">
+        <div class="infra-header">
+          <div class="infra-name">Railway — Redis</div>
+          <div class="infra-cost">$5 – $10/mês</div>
+        </div>
+        <div class="infra-detail">BullMQ + cache de sessão</div>
+        <div class="infra-note">Idle ~$5/mês · com carga moderada $8-10/mês</div>
+      </div>
+      <div class="infra-card">
+        <div class="infra-header">
+          <div class="infra-name">Vercel — Frontend</div>
+          <div class="infra-cost">$0 – $20/mês</div>
+        </div>
+        <div class="infra-detail">Next.js 15 · deploy automático</div>
+        <div class="infra-note">Hobby gratuito até 100GB bandwidth · Pro $20 para domínio customizado + analytics</div>
+      </div>
+      <div class="infra-card">
+        <div class="infra-header">
+          <div class="infra-name">Supabase — Banco</div>
+          <div class="infra-cost">$0 – $25/mês</div>
+        </div>
+        <div class="infra-detail">PostgreSQL + Auth + RLS + Storage</div>
+        <div class="infra-note">Free tier até 500MB · Pro $25 para mais storage e backups diários automáticos</div>
+      </div>
+    </div>
+    <div class="totals-row">
+      <div class="total-card">
+        <div class="total-card-left">
+          <div class="total-card-title">Infraestrutura mínima</div>
+          <div class="total-card-sub">Railway Hobby + Vercel Free + Supabase Free</div>
+        </div>
+        <div class="total-card-val">~$10–15/mês</div>
+      </div>
+      <div class="total-card">
+        <div class="total-card-left">
+          <div class="total-card-title">Infraestrutura produção</div>
+          <div class="total-card-sub">Railway Pro + Redis + Vercel Pro + Supabase Pro</div>
+        </div>
+        <div class="total-card-val">~$70–90/mês</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-dot"></div>
+      <span>Evollure</span>
+    </div>
+    <span>Atualizado em abril/2026 · Câmbio R$ 5,70/USD</span>
+  </footer>
+
+</div>
+
+<script>
+const sellers  = document.getElementById('sellers');
+const calls    = document.getElementById('calls');
+const duration = document.getElementById('duration');
+const workdays = document.getElementById('workdays');
+const price    = document.getElementById('price');
+const infra    = document.getElementById('infra');
+
+function fmt(n) { return n.toLocaleString('pt-BR'); }
+
+function update() {
+  const s = parseInt(sellers.value);
+  const c = parseInt(calls.value);
+  const d = parseInt(duration.value);
+  const w = parseInt(workdays.value);
+  const priceR  = parseFloat(price.value) || 0;
+  const infraUSD = parseFloat(infra.value);
+
+  document.getElementById('v-out').textContent    = s;
+  document.getElementById('c-out').textContent    = c;
+  document.getElementById('d-out').textContent    = d;
+  document.getElementById('days-out').textContent = w;
+
+  const totalCalls = s * c * w;
+  const totalMins  = totalCalls * d;
+  const whisper    = totalMins * 0.006;
+  const tokensIn   = totalCalls * (d * 85 + 2000);
+  const tokensOut  = totalCalls * 1500;
+  const openai     = (tokensIn / 1e6) * 5 + (tokensOut / 1e6) * 15;
+  const apiUSD     = whisper + openai;
+  const totalUSD   = apiUSD + infraUSD;
+  const totalBRL   = totalUSD * 5.7;
+
+  document.getElementById('m-calls').textContent     = fmt(totalCalls);
+  document.getElementById('m-calls-sub').textContent = s + ' vend. × ' + c + ' × ' + w + 'd';
+  document.getElementById('m-whisper').textContent   = '$' + whisper.toFixed(2).replace('.', ',');
+  document.getElementById('m-openai').textContent    = '$' + openai.toFixed(2).replace('.', ',');
+  document.getElementById('m-total').textContent     = '$' + totalUSD.toFixed(2).replace('.', ',');
+  document.getElementById('m-brl').textContent       = '≈ R$ ' + fmt(Math.round(totalBRL));
+
+  const lucro  = priceR - totalBRL;
+  const margem = priceR > 0 ? (lucro / priceR) * 100 : 0;
+
+  document.getElementById('margin-detail').textContent =
+    'Receita R$ ' + fmt(priceR) +
+    ' − Custo R$ ' + fmt(Math.round(totalBRL)) +
+    ' = Lucro R$ ' + fmt(Math.round(lucro));
+  document.getElementById('margin-pct').textContent   = Math.round(margem) + '%';
+  document.getElementById('margin-lucro').textContent = 'R$ ' + fmt(Math.round(lucro)) + ' / mês';
+
+  const banner = document.getElementById('margin-banner');
+  const pct    = document.getElementById('margin-pct');
+  const title  = document.getElementById('margin-title');
+  const detail = document.getElementById('margin-detail');
+  const lucroEl = document.getElementById('margin-lucro');
+
+  if (margem >= 70) {
+    banner.style.background   = '#d1fae5';
+    banner.style.borderColor  = '#6ee7b7';
+    pct.style.color    = '#065f46';
+    title.style.color  = '#065f46';
+    detail.style.color = '#059669';
+    lucroEl.style.color = '#059669';
+  } else if (margem >= 40) {
+    banner.style.background   = '#fef3c7';
+    banner.style.borderColor  = '#fcd34d';
+    pct.style.color    = '#92400e';
+    title.style.color  = '#92400e';
+    detail.style.color = '#b45309';
+    lucroEl.style.color = '#b45309';
+  } else {
+    banner.style.background   = '#fee2e2';
+    banner.style.borderColor  = '#fca5a5';
+    pct.style.color    = '#991b1b';
+    title.style.color  = '#991b1b';
+    detail.style.color = '#dc2626';
+    lucroEl.style.color = '#dc2626';
+  }
+}
+
+sellers.addEventListener('input', update);
+calls.addEventListener('input', update);
+duration.addEventListener('input', update);
+workdays.addEventListener('input', update);
+price.addEventListener('input', update);
+infra.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>
