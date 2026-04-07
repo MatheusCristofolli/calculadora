@@ -387,9 +387,9 @@ footer {
       <div class="metric-sub" id="m-calls-sub">10 vend. × 6 × 22d</div>
     </div>
     <div class="metric-card">
-      <div class="metric-label">Custo Whisper</div>
-      <div class="metric-value" id="m-whisper">$23,76</div>
-      <div class="metric-sub">$0,006 por minuto</div>
+      <div class="metric-label">Custo Groq Whisper</div>
+      <div class="metric-value" id="m-whisper">$0,88</div>
+      <div class="metric-sub">$0,04 por hora (Groq)</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">Custo OpenAI</div>
@@ -435,45 +435,45 @@ footer {
           <tbody>
             <tr>
               <td>1 vend. · 3 calls/dia · 30 min</td>
-              <td>66</td><td>$15</td><td>R$ 542</td>
+              <td>66</td><td>$4</td><td>R$ 480</td>
               <td>R$ 5.000</td>
-              <td><strong>R$ 4.458</strong></td>
-              <td><span class="tag tag-g">89%</span></td>
+              <td><strong>R$ 4.520</strong></td>
+              <td><span class="tag tag-g">90%</span></td>
             </tr>
             <tr>
               <td>3 vend. · 5 calls/dia · 30 min</td>
-              <td>330</td><td>$45</td><td>R$ 713</td>
+              <td>330</td><td>$22</td><td>R$ 579</td>
               <td>R$ 5.000</td>
-              <td><strong>R$ 4.287</strong></td>
-              <td><span class="tag tag-g">86%</span></td>
+              <td><strong>R$ 4.421</strong></td>
+              <td><span class="tag tag-g">88%</span></td>
             </tr>
             <tr class="row-hl">
               <td>6 vend. · 6 calls/dia · 30 min</td>
-              <td>792</td><td>$107</td><td>R$ 1.066</td>
+              <td>792</td><td>$52</td><td>R$ 751</td>
               <td>R$ 5.000</td>
-              <td><strong>R$ 3.934</strong></td>
-              <td><span class="tag tag-b">79% — ideal V1</span></td>
+              <td><strong>R$ 4.249</strong></td>
+              <td><span class="tag tag-g">85% — ideal V1</span></td>
             </tr>
             <tr>
               <td>10 vend. · 10 calls/dia · 30 min</td>
-              <td>2.200</td><td>$297</td><td>R$ 2.149</td>
+              <td>2.200</td><td>$144</td><td>R$ 1.274</td>
               <td>R$ 5.000</td>
-              <td><strong>R$ 2.851</strong></td>
-              <td><span class="tag tag-a">57%</span></td>
+              <td><strong>R$ 3.726</strong></td>
+              <td><span class="tag tag-g">75%</span></td>
             </tr>
             <tr>
               <td>10 vend. · 6 calls/dia · 90 min</td>
-              <td>1.320</td><td>$422</td><td>R$ 2.861</td>
+              <td>1.320</td><td>$173</td><td>R$ 1.440</td>
               <td>R$ 5.000</td>
-              <td><strong>R$ 2.139</strong></td>
-              <td><span class="tag tag-a">43%</span></td>
+              <td><strong>R$ 3.560</strong></td>
+              <td><span class="tag tag-g">71%</span></td>
             </tr>
             <tr>
               <td>30 vend. · 10 calls/dia · 45 min</td>
-              <td>6.600</td><td>$1.247</td><td>R$ 7.678</td>
+              <td>6.600</td><td>$539</td><td>R$ 3.527</td>
               <td>R$ 5.000</td>
-              <td><strong style="color:var(--danger)">−R$ 2.678</strong></td>
-              <td><span class="tag tag-r">negativo</span></td>
+              <td><strong>R$ 1.473</strong></td>
+              <td><span class="tag tag-a">29%</span></td>
             </tr>
           </tbody>
         </table>
@@ -574,7 +574,7 @@ function update() {
 
   const totalCalls = s * c * w;
   const totalMins  = totalCalls * d;
-  const whisper    = totalMins * 0.006;
+  const whisper    = (totalMins / 60) * 0.04;
   const tokensIn   = totalCalls * (d * 85 + 2000);
   const tokensOut  = totalCalls * 1500;
   const openai     = (tokensIn / 1e6) * 5 + (tokensOut / 1e6) * 15;
